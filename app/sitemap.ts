@@ -25,7 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'materials',
     'materials/cv',
     'materials/academic-transcript',
-    'materials/academic-ranking',
     'materials/ielts-transcript',
     'lego-archive',
     'guestbook',

@@ -3,7 +3,6 @@
   "/application/": "/materials/",
   "/application/cv/": "/materials/cv/",
   "/application/academic-transcript/": "/materials/academic-transcript/",
-  "/application/academic-ranking/": "/materials/academic-ranking/",
   "/application/ielts-transcript/": "/materials/ielts-transcript/",
   "/application/english/": "/materials/ielts-transcript/",
   "/application/transcript/": "/materials/academic-transcript/",

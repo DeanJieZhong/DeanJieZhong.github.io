@@ -24,11 +24,10 @@ const { pageTitleSlug } = await import(
 const redirects = JSON.parse(await readFile('data/routeRedirects.json', 'utf8'))
 const pages = JSON.parse(await readFile('out/search.json', 'utf8'))
 
-test('materials pages replace application routes and remove the research summary', async () => {
+test('materials pages omit the retired ranking and research summary routes', async () => {
   const materialPages = pages.filter((page) => page.url.startsWith('/materials/'))
   assert.deepEqual(materialPages.map((page) => page.url).sort(), [
     '/materials/',
-    '/materials/academic-ranking/',
     '/materials/academic-transcript/',
     '/materials/cv/',
     '/materials/ielts-transcript/',
@@ -37,6 +36,8 @@ test('materials pages replace application routes and remove the research summary
   assert.ok(materialPages.every((page) => page.section === 'Materials'))
   assert.ok(!pages.some((page) => page.url.startsWith('/application/')))
   for (const route of [
+    '/materials/academic-ranking/',
+    '/application/academic-ranking/',
     '/application/research-summary/',
     '/application/research/',
     '/materials/research-summary/',
@@ -44,6 +45,17 @@ test('materials pages replace application routes and remove the research summary
     assert.ok(!redirects[route])
     await assert.rejects(access(path.join('out', route, 'index.html')), { code: 'ENOENT' })
   }
+})
+
+test('the research commentary link opens the article with its embedded PDF', async () => {
+  const overview = await readFile('out/research/index.html', 'utf8')
+  const articleUrl = redirects['/research/spotlight/']
+  assert.ok(links(fromHtmlIsomorphic(overview)).includes(articleUrl))
+  const article = await readFile(path.join('out', articleUrl, 'index.html'), 'utf8')
+  assert.match(article, /<h1\b[^>]*>Genome-wide human T cell screens: barriers and design<\/h1>/)
+  assert.match(article, /<iframe\b[^>]*src="\/static\/files\/trends-in-cancer\.pdf#view=FitH"/)
+  const pdf = await readFile('out/static/files/trends-in-cancer.pdf')
+  assert.equal(pdf.toString('ascii', 0, 5), '%PDF-')
 })
 
 test('normalizes full English titles, punctuation, scientific notation and mixed scripts', () => {

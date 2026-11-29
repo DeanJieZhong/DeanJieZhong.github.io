@@ -8,6 +8,7 @@ import FjToolArticle from '@/components/FjToolArticle'
 import fjTools from '@/data/fjToolsData'
 import PhotoResearchProject from '@/components/PhotoResearchProject'
 import Cxcl13Article from '@/components/Cxcl13Article'
+import SpotlightProject from '@/components/SpotlightProject'
 import XjtluAdvisory from '@/components/XjtluAdvisory'
 import xjtluAdvisoryData from '@/data/xjtluAdvisoryData'
 import { genPageMetadata } from 'app/seo'
@@ -85,6 +86,7 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
   if (!entry) notFound()
   if (entry.id === 'trogen') return <TrogenProject />
   if (entry.id === 'fj-gliding') return <FjProject />
+  if (entry.id === 'spotlight') return <SpotlightProject entry={entry} />
   if (Object.hasOwn(fjTools, entry.id)) return <FjToolArticle tool={fjTools[entry.id]} />
   if (entry.id === 'dogmaos') return <XjtluAdvisory title={entry.listTitle || entry.name} />
   if (entry.photo) {

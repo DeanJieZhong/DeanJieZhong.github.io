@@ -21,7 +21,6 @@ const headerNavLinks: HeaderNavLink[] = [
     children: [
       { href: '/materials/cv', title: 'CV' },
       { href: '/materials/academic-transcript', title: 'Transcript' },
-      { href: '/materials/academic-ranking', title: 'Ranking' },
       { href: '/materials/ielts-transcript', title: 'IELTS' },
     ],
   },

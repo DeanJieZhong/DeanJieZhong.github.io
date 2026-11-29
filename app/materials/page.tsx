@@ -6,7 +6,7 @@ import styles from './Materials.module.css'
 export const metadata = genPageMetadata({
   title: 'Materials',
   description:
-    'CV, academic transcript, academic ranking, and English language qualifications for academic applications.',
+    'CV, academic transcript, and English language qualifications for academic applications.',
 })
 
 const materials = [
@@ -21,12 +21,6 @@ const materials = [
     title: 'Academic Transcript',
     href: '/materials/academic-transcript',
     description: 'Academic records by year, including module credits, marks, and grading context.',
-  },
-  {
-    id: 'ranking',
-    title: 'Academic Ranking',
-    href: '/materials/academic-ranking',
-    description: 'Programme cohort ranking, calculation basis, and the official ranking letter.',
   },
   {
     id: 'ielts',

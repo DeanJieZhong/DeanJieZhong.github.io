@@ -21,7 +21,6 @@ export interface SearchEntry extends SearchDocument {
 const aliases: Record<string, string> = {
   '/materials/cv/': 'curriculum vitae resume résumé 简历',
   '/materials/academic-transcript/': 'grades gpa academic transcript 成绩 成绩单',
-  '/materials/academic-ranking/': 'academic ranking rank cohort 排名 专业排名 排名证明',
   '/materials/ielts-transcript/': 'ielts english test 雅思 英语',
   '/research/': 'research 科研 研究',
   '/about-dean-jie-zhong/': 'about contact 联系 关于',

@@ -246,9 +246,9 @@ const researchData: ResearchEntry[] = [
     articleType: 'Spotlight',
     journal: 'Trends in Cancer',
     summary:
-      'A commentary on future paradigms for T cell screening, accepted by Trends in Cancer (IF 21.6).',
-    role: 'Co-first author',
-    status: 'Accepted',
+      'A commentary on future paradigms for T cell screening, now online in Trends in Cancer (IF 21.6).',
+    role: 'first author',
+    status: 'Online',
     participationPeriod: 'Aug–Sep 2026',
   },
   {

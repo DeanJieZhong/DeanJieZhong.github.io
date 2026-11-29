@@ -1,0 +1,28 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(11rem, 24vw, 19rem);
+  padding-block: 3rem 1.25rem;
+  background: linear-gradient(180deg, #111820, #080c11 50%, #000);
+}
+
+.cover {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.overlay {
+  z-index: -1;
+}
+
+.heroContent {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding-bottom: 1.75rem;
+  }
+}
