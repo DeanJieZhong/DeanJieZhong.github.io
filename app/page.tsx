@@ -104,10 +104,8 @@ export default function HomePage() {
                 {project.paragraphs.map((paragraph) => (
                   <p key={paragraph}>
                     {paragraph
-                      .split(/(Flavobacterium johnsoniae)/)
-                      .map((part, index) =>
-                        part === 'Flavobacterium johnsoniae' ? <em key={index}>{part}</em> : part
-                      )}
+                      .split(/(Flavobacterium johnsoniae|Bacteroidota)/)
+                      .map((part, index) => (index % 2 === 1 ? <em key={index}>{part}</em> : part))}
                   </p>
                 ))}
                 {project.advisoryTeams.length > 0 && (
@@ -173,8 +171,12 @@ export default function HomePage() {
                 {project.advisoryTeams.length === 0 && (
                   <div className={project.memory ? styles.projectActions : undefined}>
                     <Link href={project.href} className={styles.projectLink}>
-                      Explore the project
-                      <span className="sr-only">: {project.title.join(' ')}</span>
+                      {project.linkLabel ?? (
+                        <>
+                          Explore the project
+                          <span className="sr-only">: {project.title.join(' ')}</span>
+                        </>
+                      )}
                       <span aria-hidden="true">↗</span>
                     </Link>
                     {project.memory && <HomeMemoryPhoto {...project.memory} />}

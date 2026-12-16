@@ -25,11 +25,10 @@ export default function HomeProjectFlow({ children }: { children: ReactNode }) {
         const width = project.getBoundingClientRect().width
         const ratio = Number(project.dataset.imageRatio) || 1.5
         const scale = Number(project.dataset.imageScale) || 1
+        // A long word can extend beyond the current column before the layout settles.
         const headingWidth = Math.max(
           0,
-          ...[...project.querySelectorAll<HTMLElement>('h2 span')].map(
-            (line) => line.getBoundingClientRect().width
-          )
+          ...[...project.querySelectorAll<HTMLElement>('h2 span')].map((line) => line.scrollWidth)
         )
         const photoWidth = ratio * Math.max(200, Math.min(260, width * 0.215))
         // Reserve a readable text column; the wider of the title and image wins.
