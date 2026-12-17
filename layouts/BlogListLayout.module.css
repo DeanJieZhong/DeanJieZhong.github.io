@@ -123,6 +123,10 @@
   object-fit: cover;
 }
 
+.thumbnail[src*='/blog/screenshots/'] {
+  object-position: top;
+}
+
 .loadMoreTrigger {
   height: 1px;
 }
