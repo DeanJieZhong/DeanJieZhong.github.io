@@ -3,6 +3,7 @@ import Image from 'next/image'
 import HomeProjectFlow from '@/components/HomeProjectFlow'
 import HomeHero from '@/components/HomeHero'
 import HomeMemoryPhoto from '@/components/HomeMemoryPhoto'
+import HomeQuickLinks from '@/components/HomeQuickLinks'
 import Link from '@/components/Link'
 import homeProjects, {
   homeIntroduction,
@@ -211,6 +212,7 @@ export default function HomePage() {
           </article>
         </HomeProjectFlow>
       </section>
+      <HomeQuickLinks />
     </div>
   )
 }

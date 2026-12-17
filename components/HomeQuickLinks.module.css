@@ -1,0 +1,177 @@
+.navigation {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 48px;
+  scroll-margin-top: 96px;
+}
+
+.rail {
+  --gap: 16px;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail li {
+  scroll-snap-align: start;
+}
+
+.link {
+  --paper: var(--color-primary-500);
+  --ink: white;
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.link[data-link='materials'],
+.link[data-link='contact'] {
+  --paper: var(--color-primary-100);
+  --ink: var(--color-primary-500);
+}
+
+.link[data-link='about'],
+.link[data-link='lego'] {
+  --paper: #1d1d1f;
+}
+
+.link[data-link='blog'] {
+  --paper: var(--color-primary-300);
+  --ink: var(--color-primary-900);
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(18px, 2vw, 26px);
+  font-size: clamp(24px, 2.45vw, 32px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.label svg {
+  width: 1em;
+  height: 1em;
+}
+
+.link > svg {
+  width: 100%;
+  align-self: end;
+}
+
+.link:is(:hover, :focus-visible, :active) {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -6px;
+  border-radius: 0;
+}
+
+.rail[data-dragging] {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+.rail[data-dragging] .link {
+  cursor: grabbing;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+  gap: 8px;
+}
+
+.track {
+  flex: 1;
+  height: 3px;
+  margin-right: 16px;
+  background: var(--color-primary-100);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--color-primary-500);
+}
+
+.controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  cursor: pointer;
+  background: var(--color-primary-500);
+  color: white;
+}
+
+.controls button:enabled:hover {
+  background: var(--color-primary-600);
+}
+
+.controls button:disabled {
+  background: var(--color-primary-50);
+  color: var(--color-primary-400);
+  cursor: default;
+}
+
+@media (max-width: 959px) {
+  .rail {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+}
+
+@media (max-width: 760px) {
+  .navigation {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rail {
+    --gap: 12px;
+    grid-auto-columns: 84%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail {
+    scroll-behavior: smooth;
+  }
+
+  .link svg {
+    transition: transform 280ms ease-out;
+  }
+
+  .link:is(:hover, :focus-visible) .label svg {
+    transform: translate(3px, -3px);
+  }
+
+  .link:is(:hover, :focus-visible) > svg {
+    transform: scale(1.055);
+  }
+}

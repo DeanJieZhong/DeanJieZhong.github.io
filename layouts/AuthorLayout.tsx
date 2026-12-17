@@ -1,48 +1,51 @@
-import { ReactNode } from 'react'
-import type { Authors } from 'contentlayer/generated'
+import type { ReactNode } from 'react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import type { AboutPhoto } from '@/data/aboutData'
 import Image from '@/components/Image'
+import Link from '@/components/Link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import styles from './AuthorLayout.module.css'
 
 interface Props {
   children: ReactNode
   introduction: ReactNode
-  portrait?: Pick<AboutPhoto, 'src' | 'width' | 'height'>
-  content: Omit<Authors, '_id' | '_raw' | 'body'>
+  portrait: Pick<AboutPhoto, 'src' | 'width' | 'height'>
+  name: string
 }
 
-export default function AuthorLayout({ children, introduction, portrait, content }: Props) {
-  const { name, avatar, occupation, company } = content
-  const photo = portrait ?? (avatar ? { src: avatar, width: 192, height: 192 } : undefined)
+export default function AuthorLayout({ children, introduction, portrait, name }: Props) {
+  const [displayName, nativeName] = name.replace(/\)$/, '').split(' (')
 
   return (
     <article className={styles.page}>
       <div className={styles.hero}>
-        <div className={styles.heroBand} aria-hidden="true" />
         <header className={styles.header}>
           <Breadcrumbs items={[{ label: 'About' }]} tone="inverse" />
-          <h1>About {name.replace(/[()]/g, '')}</h1>
+          <h1>
+            About {displayName}
+            {nativeName && <span lang="zh">{nativeName}</span>}
+          </h1>
         </header>
-        {photo && (
-          <div className={styles.portrait}>
-            <Image
-              src={photo.src}
-              alt={`Portrait of ${name}`}
-              width={photo.width}
-              height={photo.height}
-              sizes="(min-width: 1280px) 240px, (min-width: 768px) 192px, 240px"
-              className={styles.avatar}
-              priority
-            />
-          </div>
-        )}
-        <div className={styles.introCopy}>
-          <div className={styles.identity}>
-            {occupation && <p>{occupation}</p>}
-            {company && <p>{company}</p>}
-          </div>
-          <div className={`${styles.body} ${styles.biography}`}>{introduction}</div>
+        <Image
+          {...portrait}
+          alt={`Portrait of ${name}`}
+          sizes="(min-width: 1280px) 288px, (min-width: 768px) 216px, 34vw"
+          className={styles.portrait}
+          priority
+        />
+        <div id="about-me" className={styles.intro}>
+          <div className={styles.body}>{introduction}</div>
+          <nav className={styles.links} aria-label="Profile links">
+            <Link href="/research/">
+              Research <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link href="/materials/cv/">
+              CV <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <a href="#contact">
+              Get in touch <ArrowDown aria-hidden="true" />
+            </a>
+          </nav>
         </div>
       </div>
       {children}
