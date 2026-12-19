@@ -4,6 +4,7 @@ import trogenData from '@/data/trogenData'
 import TrogenProject from '@/components/TrogenProject'
 import fjData from '@/data/fjData'
 import FjProject from '@/components/FjProject'
+import KinetixArticle from '@/components/KinetixArticle'
 import FjToolArticle from '@/components/FjToolArticle'
 import fjTools from '@/data/fjToolsData'
 import PhotoResearchProject from '@/components/PhotoResearchProject'
@@ -90,6 +91,7 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
   if (Object.hasOwn(fjTools, entry.id)) return <FjToolArticle tool={fjTools[entry.id]} />
   if (entry.id === 'dogmaos') return <XjtluAdvisory title={entry.listTitle || entry.name} />
   if (entry.photo) {
+    if (entry.id === 'kinetix') return <KinetixArticle entry={entry} photo={entry.photo} />
     return (
       <PhotoResearchProject
         entry={entry}

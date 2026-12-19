@@ -35,7 +35,8 @@ export default function Research() {
           <div className="pl-9 sm:pl-12">
             <h1 className={`${styles.title} font-bold tracking-tight text-white`}>Research</h1>
             <p className="mt-5 text-base leading-7 sm:mt-6 sm:text-lg sm:leading-8">
-              Research across synthetic biology, cancer immunology, and bacterial motility.
+              My research spans synthetic biology, cancer immunology, bacterial motility, and
+              protein secretion.
             </p>
           </div>
         </div>

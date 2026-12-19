@@ -31,11 +31,11 @@ function ResearchText({ text, italicText }: { text: string; italicText?: string 
 function ResearchItem({ entry }: { entry: ResearchEntry }) {
   const title = entry.listTitle?.trim() || entry.researchTitle?.trim() || entry.name.trim()
   const titleContent = <ResearchText text={title} italicText={entry.italicTitleText} />
-  const period = entry.participationPeriod?.trim() || entry.eventPeriod?.trim() || 'Date TBC'
+  const period = entry.participationPeriod?.trim() || entry.eventPeriod?.trim()
   const role = entry.role?.trim()
   const publicLinks = entry.publicLinks ?? []
   const isSupporting = entry.level === 'supporting'
-  const summary = !isSupporting && (entry.listSummary?.trim() || entry.summary?.trim())
+  const summary = entry.listSummary?.trim()
   const hasSingleTarget = entry.hasDetailPage && publicLinks.length === 0
   const rowClassName = 'min-h-11 min-w-0'
   const content = (
@@ -62,10 +62,12 @@ function ResearchItem({ entry }: { entry: ResearchEntry }) {
           <ResearchText text={summary} italicText={entry.journal} />
         </p>
       )}
-      <div className="mt-2 space-y-1 text-sm leading-6 text-gray-600 dark:text-gray-300">
-        {role && <p>Role: {role}</p>}
-        <p>{period}</p>
-      </div>
+      {(role || period) && (
+        <div className="mt-2 space-y-1 text-sm leading-6 text-gray-600 dark:text-gray-300">
+          {role && <p>Role: {role}</p>}
+          {period && <p>{period}</p>}
+        </div>
+      )}
       {publicLinks.length > 0 && (
         <ul className="mt-1 flex flex-wrap gap-x-4 text-sm leading-6 text-gray-600 dark:text-gray-300">
           {publicLinks.map((link) => (
@@ -114,23 +116,13 @@ function CompactResearchGroup({
   type: ResearchType
   headingId: string
 }) {
-  const periods = entries.map(
-    (entry) => entry.participationPeriod?.trim() || entry.eventPeriod?.trim()
-  )
-  const eventPeriod = entries[0]?.eventPeriod?.trim()
-  const label =
-    type === 'advisory' &&
-    eventPeriod &&
-    entries.every((entry) => entry.eventPeriod?.trim() === eventPeriod)
-      ? `${eventPeriod} ${researchTypes[type]}`
-      : undefined
   return (
     <section aria-labelledby={headingId} className={projectGroupClassName}>
       <h3 id={headingId} className="text-xs leading-5">
-        <ResearchTypeBadge type={type} label={label} />
+        <ResearchTypeBadge type={type} />
       </h3>
       <ul className="mt-3">
-        {entries.map((entry, index) => {
+        {entries.map((entry) => {
           const title = entry.listTitle?.trim() || entry.researchTitle?.trim() || entry.name.trim()
           const rowClassName =
             'flex min-h-11 min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2 text-base leading-7'
@@ -144,9 +136,9 @@ function CompactResearchGroup({
                   <ResearchText text={title} italicText={entry.italicTitleText} />
                 </span>
               </h4>
-              {type !== 'advisory' && periods[index] && (
+              {entry.participationPeriod && (
                 <span className="shrink-0 text-sm font-normal text-gray-600 dark:text-gray-300">
-                  {periods[index]}
+                  {entry.participationPeriod}
                 </span>
               )}
             </>
@@ -233,7 +225,7 @@ export default function ResearchList({ entries }: { entries: readonly ResearchEn
                       className={`${styles.mainProject} ${projectGroupClassName}`}
                     >
                       <h3 id={headingId} className="text-xs leading-5">
-                        <ResearchTypeBadge type={entry.type} />
+                        <ResearchTypeBadge type={entry.type} label={entry.listLabel} />
                       </h3>
                       <ul className="mt-3">
                         <li>

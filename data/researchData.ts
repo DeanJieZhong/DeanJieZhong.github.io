@@ -2,31 +2,14 @@ import scholarsData from './scholarsData'
 import trogenData from './trogenData'
 import fjData from './fjData'
 import { pageTitleSlug } from '../lib/pageTitleSlug'
+import type { ColleagueId } from './colleaguesData'
 import type { ScholarId } from './scholarsData'
 
 export const researchExperiences = [
   {
-    id: 'ism',
-    title: 'Engineering for Cancer Immunotherapy',
-    description: 'Research internship in cancer immunology.',
-    italicTitleText: '',
-    supervisors: [
-      {
-        name: 'Dr. Lianjun Zhang',
-        url: scholarsData['lianjun-zhang'].institutionalProfileUrl,
-        scholarId: 'lianjun-zhang',
-      },
-    ],
-    affiliations: [
-      {
-        name: 'Suzhou Institute of Systems Medicine, Chinese Academy of Medical Sciences & Peking Union Medical College',
-      },
-    ],
-  },
-  {
     id: 'igem-2025',
     title: 'iGEM',
-    description: 'Top 10 undergraduate research at iGEM 2025 and subsequent advisory work.',
+    description: 'A Top 10 project at iGEM 2025 and subsequent work.',
     italicTitleText: '',
     supervisors: [
       {
@@ -50,10 +33,28 @@ export const researchExperiences = [
     affiliations: [{ name: 'Xi’an Jiaotong-Liverpool University' }],
   },
   {
+    id: 'ism',
+    title: 'Immunoengineering',
+    description: 'Research internship.',
+    italicTitleText: '',
+    supervisors: [
+      {
+        name: 'Dr. Lianjun Zhang',
+        url: scholarsData['lianjun-zhang'].institutionalProfileUrl,
+        scholarId: 'lianjun-zhang',
+      },
+    ],
+    affiliations: [
+      {
+        name: 'Suzhou Institute of Systems Medicine, Chinese Academy of Medical Sciences & Peking Union Medical College',
+      },
+    ],
+  },
+  {
     id: 'f-johnsoniae',
-    title: 'Motility Mechanisms in Flavobacterium johnsoniae',
-    description: 'Bacterial gliding, surface interactions, and microscopy workflows.',
-    italicTitleText: 'Flavobacterium johnsoniae',
+    title: 'T9SS Engineering',
+    description: 'From bacterial gliding to engineering the type IX secretion system (T9SS).',
+    italicTitleText: '',
     supervisors: [
       {
         name: 'Yongtao Zhu',
@@ -70,7 +71,7 @@ export type ResearchExperience = (typeof researchExperiences)[number]['id']
 
 export const researchTypes = {
   project: 'Research',
-  perspective: 'Commentary',
+  perspective: 'Publication',
   software: 'Development',
   advisory: 'Advisory',
 } as const
@@ -122,7 +123,8 @@ export interface ResearchEntry {
   name: string
   // Detail routes and title links are opt-in; list-only entries leave this unset.
   hasDetailPage?: boolean
-  // List-specific presentation leaves existing detail-page titles unchanged.
+  // Only show a summary on the overview when listSummary is set.
+  listLabel?: string
   listTitle?: string
   listSummary?: string
   italicTitleText?: string
@@ -132,6 +134,7 @@ export interface ResearchEntry {
   photo?: ResearchPhoto
   role?: string
   researchMentor?: ScholarId
+  collaborators?: readonly ColleagueId[]
   advisoryDetails?: {
     roster: string
     team: ResearchLink
@@ -162,7 +165,6 @@ const researchData: ResearchEntry[] = [
     level: 'primary',
     name: 'TroGen',
     listTitle: 'TroGen: A commensal bacterial platform for intracellular drug delivery in TNBC',
-    listSummary: trogenData.summary,
     summary: trogenData.summary,
     role: 'Research lead',
     participationPeriod: 'Feb–Nov 2025',
@@ -174,12 +176,30 @@ const researchData: ResearchEntry[] = [
     type: 'project',
     level: 'primary',
     name: fjData.title,
-    listTitle: fjData.title,
+    listLabel: 'Undergraduate Research',
     italicTitleText: fjData.species,
     summary: fjData.summary,
     role: fjData.role,
-    participationPeriod: 'Jan 2026–Present',
-    status: 'Ongoing',
+    participationPeriod: fjData.participationPeriod,
+  },
+  {
+    id: 'kinetix',
+    hasDetailPage: true,
+    experience: 'f-johnsoniae',
+    type: 'project',
+    level: 'primary',
+    name: 'Programmable Protein Processing with the Type IX Secretion System',
+    listLabel: 'Final-Year Project',
+    summary:
+      'Can we give the same protein two distinct functions by changing how a cell processes it?',
+    photo: {
+      src: '/static/images/home/t9ss-engineering.png',
+      width: 1736,
+      height: 1708,
+      alt: 'Proposed path of a protein through the type IX secretion system and along a track on the bacterial surface.',
+    },
+    collaborators: ['zhicheng-yang', 'shulei-he', 'shuning-dong'],
+    participationPeriod: 'Dec 2026–Present',
   },
   {
     id: 'cxcl13-fc',

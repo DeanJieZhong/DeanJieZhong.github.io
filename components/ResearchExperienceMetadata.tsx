@@ -1,11 +1,18 @@
 import { Fragment } from 'react'
 import Link from '@/components/Link'
 import ScholarPopover from '@/components/ScholarPopover'
+import colleaguesData, { type ColleagueId } from '@/data/colleaguesData'
 import scholarsData from '@/data/scholarsData'
 import type { ScholarId } from '@/data/scholarsData'
 import type { ResearchExperienceDetails, ResearchSupervisor } from '@/data/researchData'
 
 const linkStyle = 'underline decoration-gray-400 underline-offset-4 focus-visible:outline-offset-4'
+
+function nameSeparator(index: number, count: number) {
+  if (index === 0) return ''
+  if (index < count - 1) return ', '
+  return count > 2 ? ', and ' : ' and '
+}
 
 export function ResearchSupervisors({
   supervisors,
@@ -21,12 +28,7 @@ export function ResearchSupervisors({
         const label = [supervisor.name, supervisor.degree].filter(Boolean).join(', ')
         return (
           <Fragment key={supervisor.scholarId || supervisor.name}>
-            {index > 0 &&
-              (index === supervisors.length - 1
-                ? supervisors.length > 2
-                  ? ', and '
-                  : ' and '
-                : ', ')}
+            {nameSeparator(index, supervisors.length)}
             {supervisor.scholarId ? (
               <ScholarPopover scholar={scholarsData[supervisor.scholarId]} />
             ) : supervisor.url ? (
@@ -47,12 +49,14 @@ export default function ResearchExperienceMetadata({
   experience,
   role,
   researchMentor,
+  collaborators,
   className = 'mt-4 space-y-1 text-sm leading-6 text-gray-600 dark:text-gray-300',
   children,
 }: {
   experience: ResearchExperienceDetails
   role?: string
   researchMentor?: ScholarId
+  collaborators?: readonly ColleagueId[]
   className?: string
   children?: React.ReactNode
 }) {
@@ -63,6 +67,17 @@ export default function ResearchExperienceMetadata({
       {researchMentor && (
         <p>
           Research mentor: <ScholarPopover scholar={scholarsData[researchMentor]} />
+        </p>
+      )}
+      {collaborators && collaborators.length > 0 && (
+        <p id="collaborators">
+          Collaborators:{' '}
+          {collaborators.map((id, index) => (
+            <Fragment key={id}>
+              {nameSeparator(index, collaborators.length)}
+              <ScholarPopover scholar={colleaguesData[id]} />
+            </Fragment>
+          ))}
         </p>
       )}
       {experience.affiliations.map((affiliation) => (

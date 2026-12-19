@@ -10,9 +10,9 @@ const headerNavLinks: HeaderNavLink[] = [
     href: '/research',
     title: 'Research',
     children: [
-      { href: '/research#ism-heading', title: 'T cells' },
       { href: '/research#igem-2025-heading', title: 'iGEM' },
-      { href: '/research#f-johnsoniae-heading', title: 'Motility' },
+      { href: '/research#ism-heading', title: 'T cells' },
+      { href: '/research#f-johnsoniae-heading', title: 'T9SS' },
     ],
   },
   {
