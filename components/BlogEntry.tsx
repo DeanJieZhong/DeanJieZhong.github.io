@@ -47,9 +47,7 @@ export default function BlogEntry({
   post: BlogListPost
   headingAs?: 'h2' | 'h4'
 }) {
-  const { date, location, path, slug, title, summary, images } = post
-  const image = Array.isArray(images) ? images[0] : images
-  const thumbnail = typeof image === 'string' ? image.trim() : ''
+  const { date, location, path, slug, title, summary, thumbnail } = post
 
   return (
     <article className={styles.entry} aria-labelledby={`post-${slug}`}>

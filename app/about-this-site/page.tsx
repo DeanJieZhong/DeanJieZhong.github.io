@@ -5,6 +5,7 @@ import siteMetadata from '@/data/siteMetadata'
 import siteUpdates from '@/data/siteUpdates'
 import { siteVersion } from '@/data/siteVersion'
 import SiteInfoLayout from '@/layouts/SiteInfoLayout'
+import { getBlogPreview } from '@/layouts/blogFilters'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({
@@ -45,7 +46,7 @@ export default function Colophon() {
       </p>
       {accentColorPost ? (
         <div className="not-prose my-6 border border-gray-300 p-5 sm:p-6">
-          <BlogEntry post={accentColorPost} headingAs="h4" />
+          <BlogEntry post={getBlogPreview(accentColorPost)} headingAs="h4" />
         </div>
       ) : null}
 

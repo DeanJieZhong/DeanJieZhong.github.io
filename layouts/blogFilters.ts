@@ -1,10 +1,24 @@
 import type { CoreContent } from 'pliny/utils/contentlayer'
 import type { Blog } from 'contentlayer/generated'
 
-export type BlogListPost = Pick<
-  CoreContent<Blog>,
-  'date' | 'location' | 'path' | 'slug' | 'title' | 'summary' | 'images' | 'tags'
->
+// Send only the fields displayed in the list. Keep a location with its cover photo.
+export function getBlogPreview(post: CoreContent<Blog>) {
+  const { date, location, path, slug, title, summary, images, tags } = post
+  const image = Array.isArray(images) ? images[0] : images
+  const thumbnail = typeof image === 'string' ? image.trim() : ''
+  return {
+    date,
+    path,
+    slug,
+    title,
+    summary,
+    tags,
+    thumbnail,
+    location: thumbnail ? location : undefined,
+  }
+}
+
+export type BlogListPost = ReturnType<typeof getBlogPreview>
 
 // Keep category labels and tag aliases together. Only map specific tags whose
 // article content supports the category; generic guide/code/images tags stay in All.

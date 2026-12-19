@@ -8,6 +8,7 @@ import Link from '@/components/Link'
 import SectionContainer from '@/components/SectionContainer'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
+import { getBlogPreview } from './blogFilters'
 
 interface LayoutProps {
   content: CoreContent<Blog>
@@ -17,7 +18,8 @@ interface LayoutProps {
 }
 
 export default function PostLayout({ content, next, prev, children }: LayoutProps) {
-  const { slug, date, title, subtitle, location } = content
+  const { slug, date, title, subtitle } = content
+  const { location } = getBlogPreview(content)
 
   return (
     <SectionContainer>
